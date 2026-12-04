@@ -3,6 +3,7 @@ package cl.duoc.model;
 import java.math.BigDecimal;
 
 public class Perro extends Mascota {
+    public static final String TIPO = "Perro";
     private double peso;
 
     public Perro(double peso) {
@@ -18,5 +19,9 @@ public class Perro extends Mascota {
 
     public void setPeso(double peso) {
         this.peso = peso;
+    }
+    @Override
+    public String getTipo() {
+        return TIPO;
     }
 }

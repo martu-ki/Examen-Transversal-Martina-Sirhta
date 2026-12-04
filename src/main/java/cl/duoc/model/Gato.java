@@ -2,6 +2,8 @@ package cl.duoc.model;
 
 public class Gato extends Mascota {
 
+    public static final String TIPO = "Gato";
+
     private double peso;
 
     public Gato(double peso) {
@@ -19,5 +21,10 @@ public class Gato extends Mascota {
 
     public void setPeso(double peso) {
         this.peso = peso;
+    }
+
+    @Override
+    public String getTipo() {
+        return TIPO;
     }
 }

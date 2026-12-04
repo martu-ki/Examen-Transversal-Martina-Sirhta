@@ -1,8 +1,109 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
+<BorderPane xmlns="http://javafx.com/javafx/17"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="cl.duoc.controller.MainController"
+            prefWidth="800" prefHeight="400"
+            style="-fx-background-color: white; -fx-border-color: #c6d8dc; -fx-font-family: Arial;">
 
-<AnchorPane prefHeight="572.0" prefWidth="809.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.controller.MainController">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12"
+              style="-fx-background-color: #eaf1f1;">
+            <padding>
+                <Insets top="8" right="12" bottom="8" left="12"/>
+            </padding>
 
-</AnchorPane>
+            <Label text="Mascotas del refugio"
+                   style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="txtBuscar" prefWidth="305"
+                       promptText="Buscar por código o nombre"/>
+        </HBox>
+    </top>
+
+    <center>
+        <HBox spacing="15">
+            <padding>
+                <Insets top="16" right="12" bottom="14" left="12"/>
+            </padding>
+
+            <TableView fx:id="tblMascotas" prefWidth="450" minWidth="220"
+                       fixedCellSize="36" HBox.hgrow="ALWAYS">
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY"/>
+                </columnResizePolicy>
+                <columns>
+                    <TableColumn fx:id="colCodigo" text="Código" prefWidth="75"/>
+                    <TableColumn fx:id="colNombre" text="Nombre" prefWidth="125"/>
+                    <TableColumn fx:id="colTipo" text="Tipo" prefWidth="110"/>
+                    <TableColumn fx:id="colResultado" text="Resultado" prefWidth="140"/>
+                </columns>
+                <placeholder>
+                    <Label text="Sin mascotas para mostrar"/>
+                </placeholder>
+            </TableView>
+
+            <VBox spacing="8" prefWidth="305" minWidth="275">
+                <GridPane hgap="8" vgap="5">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50"/>
+                        <ColumnConstraints percentWidth="50"/>
+                    </columnConstraints>
+
+                    <Label text="Código"/>
+                    <Label text="Nombre" GridPane.columnIndex="1"/>
+                    <TextField fx:id="txtCodigo" GridPane.rowIndex="1"/>
+                    <TextField fx:id="txtNombre"
+                               GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                </GridPane>
+
+                <Label text="Tipo"/>
+                <ComboBox fx:id="cmbTipo" promptText="Selecciona un tipo" maxWidth="Infinity">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="Perro"/>
+                            <String fx:value="Gato"/>
+                        </FXCollections>
+                    </items>
+                </ComboBox>
+
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER" VBox.vgrow="ALWAYS"
+                            style="-fx-background: white; -fx-background-color: transparent;">
+                    <content>
+                        <VBox spacing="6">
+                            <Label fx:id="lblSeleccionTipo"
+                                   text="Selecciona un tipo para ver sus campos."/>
+
+                            <VBox fx:id="camposPerro" spacing="6">
+                                <Label text="Campos de Perro · 12"
+                                       style="-fx-font-weight: bold;"/>
+                                <!-- Agrega aquí los campos de Perro. -->
+                            </VBox>
+
+                            <VBox fx:id="camposGato" spacing="6">
+                                <Label text="Campos de Gato · 4"
+                                       style="-fx-font-weight: bold;"/>
+                                <!-- Agrega aquí los campos de Gato. -->
+                            </VBox>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+
+                <FlowPane hgap="5" vgap="5">
+                    <Button fx:id="btnNuevo" text="Nuevo"/>
+                    <Button fx:id="btnGuardar" text="Guardar"/>
+                    <Button fx:id="btnCancelar" text="Cancelar"/>
+                    <Button fx:id="btnEliminar" text="Eliminar"/>
+                </FlowPane>
+
+                <Label fx:id="lblMensaje" text="Mensajes y confirmación" wrapText="true"/>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>

@@ -38,4 +38,7 @@ public abstract class Mascota {
     public void setNombre(String nombre) {
         this.nombre = nombre;
     }
+
+    /** @return tipo de la mascota: "Perro" o "Gato". */
+    public abstract String getTipo();
 }

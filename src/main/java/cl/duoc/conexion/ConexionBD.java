@@ -4,19 +4,32 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 
-public class ConexionBD {
+/**
+ Reúne los datos de conexión a la base de datos y entrega conexiones.
+ Ninguna otra clase debe contener estos datos.
+ */
+ public class ConexionBD {
 
-    public static Connection obtenerConexion() throws SQLException {
-        String url = System.getenv("DB_URL");
-        String usuario = System.getenv("DB_USUARIO");
-        String password = System.getenv("DB_PASSWORD");
+ // =====================================================================
+ // EP3: completa los datos de conexión de tu laboratorio.
+ //
+ //   Formato de URL según el motor:
+ //     MySQL  -> jdbc:mysql://<servidor>:<puerto>/<base_de_datos>
+ //     Oracle -> jdbc:oracle:thin:@<servidor>:<puerto>/<servicio>
+ // =====================================================================
+ private static final String URL = "jdbc:oracle:thin:@127.0.0.1:1521/XEPDB1";
+ private static final String USUARIO = "MARTINA";
+ private static final String CLAVE = "Informatica.26";
 
-        if (url == null || usuario == null || password == null) {
-            throw new SQLException(
-                "Debes configurar DB_URL, DB_USUARIO y DB_PASSWORD."
-            );
-        }
+ private ConexionBD() {
+ }
 
-        return DriverManager.getConnection(url, usuario, password);
-    }
-}
+ /**
+ @return una conexión abierta a la base de datos. Quien la utiliza debe cerrarla.
+ @throws SQLException si no es posible conectarse.
+ */
+ public static Connection getConnection() throws SQLException {
+ return DriverManager.getConnection(URL, USUARIO, CLAVE);
+ }
+
+ }

@@ -81,15 +81,17 @@
                                    text="Selecciona un tipo para ver sus campos."/>
 
                             <VBox fx:id="camposPerro" spacing="6">
-                                <Label text="Campos de Perro · 12"
+                                <Label text="Campos de Perro"
                                        style="-fx-font-weight: bold;"/>
-                                <!-- Agrega aquí los campos de Perro. -->
+                                <Label text="Peso"/>
+                                <TextField fx:id="txtPesoPerro" promptText="Ej. 4,5"/>
                             </VBox>
 
                             <VBox fx:id="camposGato" spacing="6">
-                                <Label text="Campos de Gato · 4"
+                                <Label text="Campos de Gato"
                                        style="-fx-font-weight: bold;"/>
-                                <!-- Agrega aquí los campos de Gato. -->
+                                <Label text="Peso"/>
+                                <TextField fx:id="txtPesoGato" promptText="Ej. 4,5"/>
                             </VBox>
                         </VBox>
                     </content>
@@ -102,7 +104,7 @@
                     <Button fx:id="btnEliminar" text="Eliminar"/>
                 </FlowPane>
 
-                <Label fx:id="lblMensaje" text="Mensajes y confirmación" wrapText="true"/>
+                <Label fx:id="lblMensaje" wrapText="true"/>
             </VBox>
         </HBox>
     </center>

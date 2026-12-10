@@ -1,12 +1,12 @@
 package cl.duoc.dao;
 
+import cl.duoc.conexion.ConexionBD;
 import cl.duoc.model.Gato;
 import cl.duoc.model.Mascota;
 import cl.duoc.model.Perro;
 
 import java.math.BigDecimal;
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -23,7 +23,7 @@ public class MascotaDaoImpl implements MascotaDao {
                 ORDER BY m.id
                 """;
 
-        try (Connection conexion = abrirConexion();
+        try (Connection conexion = ConexionBD.getConnection();
              PreparedStatement consulta = conexion.prepareStatement(sql);
              ResultSet filas = consulta.executeQuery()) {
             List<Mascota> mascotas = new ArrayList<>();
@@ -43,7 +43,7 @@ public class MascotaDaoImpl implements MascotaDao {
                 VALUES (?, ?, ?, ?)
                 """;
 
-        try (Connection conexion = abrirConexion();
+        try (Connection conexion = ConexionBD.getConnection();
              PreparedStatement sentencia = conexion.prepareStatement(sql)) {
             asignarDatos(conexion, sentencia, mascota);
             sentencia.executeUpdate();
@@ -60,7 +60,7 @@ public class MascotaDaoImpl implements MascotaDao {
                 WHERE id = ?
                 """;
 
-        try (Connection conexion = abrirConexion();
+        try (Connection conexion = ConexionBD.getConnection();
              PreparedStatement sentencia = conexion.prepareStatement(sql)) {
             asignarDatos(conexion, sentencia, mascota);
             sentencia.setLong(5, mascota.getId());
@@ -76,7 +76,7 @@ public class MascotaDaoImpl implements MascotaDao {
     public void eliminar(int id) throws PersistenciaException {
         String sql = "DELETE FROM mascota WHERE id = ?";
 
-        try (Connection conexion = abrirConexion();
+        try (Connection conexion = ConexionBD.getConnection();
              PreparedStatement sentencia = conexion.prepareStatement(sql)) {
             sentencia.setInt(1, id);
             if (sentencia.executeUpdate() == 0) {
@@ -85,20 +85,6 @@ public class MascotaDaoImpl implements MascotaDao {
         } catch (SQLException e) {
             throw errorSql("eliminar la mascota", e);
         }
-    }
-
-    private Connection abrirConexion() throws SQLException {
-        String url = System.getenv("ORACLE_JDBC_URL");
-        String usuario = System.getenv("ORACLE_USER");
-        String clave = System.getenv("ORACLE_PASSWORD");
-
-        if (url == null || url.isBlank() || usuario == null || usuario.isBlank()
-                || clave == null || clave.isEmpty()) {
-            throw new PersistenciaException(
-                    "Configura ORACLE_JDBC_URL, ORACLE_USER y ORACLE_PASSWORD para conectarte a Oracle.");
-        }
-
-        return DriverManager.getConnection(url, usuario, clave);
     }
 
     private Mascota leerMascota(ResultSet fila) throws SQLException {
